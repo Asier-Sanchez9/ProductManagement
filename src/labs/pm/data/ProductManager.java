@@ -7,9 +7,7 @@
 
 package labs.pm.data;
 
-import java.io.IOException;
-import java.io.OutputStreamWriter;
-import java.io.PrintWriter;
+import java.io.*;
 import java.math.BigDecimal;
 import java.nio.charset.Charset;
 import java.nio.file.Files;
@@ -18,6 +16,7 @@ import java.nio.file.StandardOpenOption;
 import java.text.MessageFormat;
 import java.text.NumberFormat;
 import java.text.ParseException;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -31,7 +30,10 @@ import java.util.stream.Collectors;
 /**
  * @author manana
  **/
+
+@SuppressWarnings({"unchecked", "unused", "FieldMayBeFinal"})
 public class ProductManager {
+
     private Product product;
     private Review review;
 
@@ -70,6 +72,7 @@ public class ProductManager {
 
     public ProductManager (String languageTag){
         changeLocale(languageTag);
+        loadAllData();
     }
 
     public ProductManager (Locale locale){
@@ -158,8 +161,6 @@ public class ProductManager {
 //            txt.append(formatter.getText("no.reviews"));
 //            txt.append('\n');
 //        }
-
-            System.out.println(out);
         }
     }
 
@@ -214,7 +215,70 @@ public class ProductManager {
         return reviews;
     }
 
-    public Review parseReview(String text) throws ProductManagerException {
+    private Product loadProduct (Path file){
+        Product product = null;
+        try {
+            product = parseProduct(
+                        Files.lines(dataFolder.resolve(file),
+                        Charset.forName("UTF-8")).findFirst().orElseThrow());
+        } catch (Exception e) {
+            logger.log(Level.WARNING,
+                        "Error loading product " + e.getMessage());
+        }
+
+        return product;
+    }
+
+    private void loadAllData() {
+        try {
+            products = Files.list(dataFolder)
+                        .filter(f -> f.getFileName().toString().startsWith("product"))
+                        .map(f -> loadProduct(f))
+                        .filter(p -> p != null)
+                        .collect(Collectors.toMap(p -> p, p -> loadReviews(p)));
+        } catch (IOException e) {
+            logger.log(Level.SEVERE,
+                    "Error loading data " + e.getMessage(), e);
+        }
+    }
+
+    public void restoreData(){
+        try {
+            Path tempFile = Files.list(tempFolder)
+                    .filter(path -> path.getFileName().toString().endsWith("tmp"))
+                    .findFirst().orElseThrow();
+            try (ObjectInputStream in = new ObjectInputStream(
+                    Files.newInputStream(tempFile,StandardOpenOption.DELETE_ON_CLOSE)
+            )){
+                products = (HashMap) in.readObject();
+            }
+        } catch (Exception e) {
+            logger.log(Level.SEVERE, "Error restoring data " + e.getMessage(),e);
+        }
+    }
+
+    public void dumpData(){
+
+        try {
+            if (Files.notExists(tempFolder)){
+                Files.createDirectory(tempFolder);
+            }
+            Path tempFile = tempFolder.resolve(
+                    MessageFormat.format(config.getString("temp.file"), Instant.now().toString().replace(":","")));
+
+            try(ObjectOutputStream out = new ObjectOutputStream(
+                    Files.newOutputStream(tempFile, StandardOpenOption.CREATE)
+            )) {
+                out.writeObject(products);
+                products = new HashMap<>();
+            }
+        }catch (IOException e){
+            logger.log(Level.SEVERE,"Error dumping data ", e.getMessage());
+        }
+
+    }
+
+    private Review parseReview(String text) throws ProductManagerException {
 
         Review review = null;
         try {
@@ -228,7 +292,7 @@ public class ProductManager {
         return review;
     }
 
-    public Product parseProduct(String text){
+    private Product parseProduct(String text){
 
         Product product = null;
         try {
