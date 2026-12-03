@@ -22,10 +22,11 @@ import static java.math.RoundingMode.HALF_UP;
  * <br>
  * Each product can have a discount, calculated based on a
  * {@link DISCOUNT_RATE discount rate}
- * @version 4.0
+ *
  * @author oracle
+ * @version 4.0
  **/
-public sealed abstract class Product implements Rateable <Product>, Serializable permits Food, Drink{
+public sealed abstract class Product implements Rateable<Product>, Serializable permits Food, Drink {
 
     private int id;
     private String name;
@@ -54,7 +55,7 @@ public sealed abstract class Product implements Rateable <Product>, Serializable
     }
 
     Product(int id, String name, BigDecimal price) {
-        this(id,name,price, Rating.NOT_RATED);
+        this(id, name, price, Rating.NOT_RATED);
     }
 
     public BigDecimal getPrice() {
@@ -72,11 +73,12 @@ public sealed abstract class Product implements Rateable <Product>, Serializable
     /**
      * Calculates discount based on a product price and
      * {@link DISCOUNT_RATE discount rate}
+     *
      * @return a {@link java.math.BigDecimal BigDecimal}
      * value of the discount
      */
 
-    public BigDecimal getDiscount(){
+    public BigDecimal getDiscount() {
         return price.multiply(DISCOUNT_RATE).setScale(2, HALF_UP);
     }
 
@@ -93,6 +95,7 @@ public sealed abstract class Product implements Rateable <Product>, Serializable
 
     /**
      * Assumes that the bestBefore day is today
+     *
      * @return the current date
      */
     public LocalDate getBestBefore() {
@@ -101,8 +104,8 @@ public sealed abstract class Product implements Rateable <Product>, Serializable
 
     @Override
     public boolean equals(Object o) {
-        if(this == o) return true;
-        if (o instanceof Product product){
+        if (this == o) return true;
+        if (o instanceof Product product) {
             return id == product.id;
         }
         return false;
@@ -113,7 +116,7 @@ public sealed abstract class Product implements Rateable <Product>, Serializable
         return Objects.hashCode(id);
     }
 
-    protected void m(){
+    protected void m() {
 
     }
 }

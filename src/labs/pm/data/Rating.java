@@ -13,12 +13,12 @@ package labs.pm.data;
 public enum Rating {
     //un enum en fundamento es un array de constantes
     //sirve para limitar una serie de
-    NOT_RATED ("\u2606\u2606\u2606\u2606\u2606"),
-    ONE_STAR ("\u2605\u2606\u2606\u2606\u2606"),
-    TWO_STAR ("\u2605\u2605\u2606\u2606\u2606"),
-    THREE_STAR ("\u2605\u2605\u2605\u2606\u2606"),
-    FOUR_STAR ("\u2605\u2605\u2605\u2605\u2606"),
-    FIVE_STAR ("\u2605\u2605\u2605\u2605\u2605");
+    NOT_RATED("\u2606\u2606\u2606\u2606\u2606"),
+    ONE_STAR("\u2605\u2606\u2606\u2606\u2606"),
+    TWO_STAR("\u2605\u2605\u2606\u2606\u2606"),
+    THREE_STAR("\u2605\u2605\u2605\u2606\u2606"),
+    FOUR_STAR("\u2605\u2605\u2605\u2605\u2606"),
+    FIVE_STAR("\u2605\u2605\u2605\u2605\u2605");
 
     private String stars;
 

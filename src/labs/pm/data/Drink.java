@@ -13,7 +13,7 @@ import java.time.LocalTime;
 /**
  * @author manana
  **/
-public final class Drink extends Product{
+public final class Drink extends Product {
 
     Drink(int id, String name, BigDecimal price, Rating rating) {
         super(id, name, price, rating);
@@ -23,12 +23,12 @@ public final class Drink extends Product{
     public BigDecimal getDiscount() {
         LocalTime now = LocalTime.now();
 
-        return (now.isAfter(LocalTime.of(9, 30)) && now.isBefore(LocalTime.of(10,30))) ? super.getDiscount() : BigDecimal.ZERO;
+        return (now.isAfter(LocalTime.of(9, 30)) && now.isBefore(LocalTime.of(10, 30))) ? super.getDiscount() : BigDecimal.ZERO;
     }
 
     @Override
     public Product applyRating(Rating newRating) {
-        return new Drink(getId(), getName(),getPrice(), newRating);
+        return new Drink(getId(), getName(), getPrice(), newRating);
     }
 
     @Override

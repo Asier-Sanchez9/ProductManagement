@@ -10,18 +10,18 @@ package labs.pm.data;
 /**
  * @author manana
  **/
-public interface Rateable <T>{
+public interface Rateable<T> {
 
     public static final Rating DEFAULT_RATING = Rating.NOT_RATED;   // Ya es public static final de manera implicita vamos que los puedes quitar y sería lo ismo
 
     public abstract T applyRating(Rating rating);        // abstract ya viene implicito y public también
 
-    public default Rating getRating(){
+    public default Rating getRating() {
         return DEFAULT_RATING;
     }
 
-    public static Rating convert(int stars){
-        return (stars>=0 && stars <= 5) ? Rating.values() [stars] : DEFAULT_RATING;
+    public static Rating convert(int stars) {
+        return (stars >= 0 && stars <= 5) ? Rating.values()[stars] : DEFAULT_RATING;
     }
 
 }

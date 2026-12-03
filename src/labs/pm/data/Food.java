@@ -13,7 +13,7 @@ import java.time.LocalDate;
 /**
  * @author manana
  **/
-public final class Food extends Product{
+public final class Food extends Product {
     private LocalDate bestBefore;
 
     Food(int id, String name, BigDecimal price, Rating rating, LocalDate bestBefore) {
@@ -34,7 +34,7 @@ public final class Food extends Product{
 
     @Override
     public Product applyRating(Rating newRating) {
-        return new Food(getId(), getName(),getPrice(), newRating, bestBefore);
+        return new Food(getId(), getName(), getPrice(), newRating, bestBefore);
     }
 
     @Override

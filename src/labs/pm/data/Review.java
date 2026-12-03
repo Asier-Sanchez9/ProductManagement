@@ -12,7 +12,7 @@ import java.io.Serializable;
 /**
  * @author manana
  **/
-public record Review(Rating rating, String comments) implements  Comparable<Review>, Serializable {
+public record Review(Rating rating, String comments) implements Comparable<Review>, Serializable {
 
     @Override
     public int compareTo(Review other) {
